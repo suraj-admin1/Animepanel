@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SurajMod Admin Ultimate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --glass: rgba(20, 20, 20, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --primary: #8e44ad;
+            --text: #ffffff;
+            --text-muted: #999;
+            --radius: 16px;
+            --font: 'Poppins', sans-serif;
+            --blur: blur(16px);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            font-family: var(--font);
+            margin: 0;
+            padding-bottom: 100px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: var(--blur);
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .brand { font-size: 1.3rem; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        .brand i { color: var(--primary); }
+
+        .action-btn {
+            width: 40px; height: 40px;
+            border-radius: 12px; background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text); display: flex;
+            align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+
+        .tab-content { display: none; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .tab-content.active { display: block; }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .key-card { 
+            background: var(--glass); 
+            border: 1px solid var(--glass-border); 
+            border-radius: 14px; 
+            padding: 15px; 
+            margin-bottom: 10px; 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .key-info h4 { margin: 0; font-family: 'JetBrains Mono', monospace; }
+
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .dot-valid { background: #00c851; }
+        .dot-expired { background: #ff4d4d; }
+        .dot-warning { background: #ffbb33; }
+
+        .navbar {
+            position: fixed;
+            bottom: 0; width: 100%;
+            height: 70px;
+            background: rgba(5,5,5,0.95);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-item { text-align: center; color: var(--text-muted); font-size: 0.7rem; cursor: pointer; }
+        .nav-item i { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+        .nav-item.active { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand"><i class="fas fa-shield-halved"></i> SurajMod Ultimate</div>
+        <div style="display:flex; gap:10px;">
+            <div class="action-btn" onclick="alert('Theme Menu Coming Soon!')"><i class="fas fa-palette"></i></div>
+            <div class="action-btn" onclick="loadKeys()"><i class="fas fa-sync-alt"></i></div>
+        </div>
+    </header>
+
+    <main>
+        <div class="tab-content active" id="dashboard">
+            <div class="glass-card">
+                <h3>Keys</h3>
+                <div id="keysContainer">
+                    <!-- Keys will appear here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="navbar">
+        <div class="nav-item active" onclick="showTab('dashboard')">
+            <i class="fas fa-home"></i> Dashboard
+        </div>
+        <div class="nav-item" onclick="alert('Settings Coming Soon!')">
+            <i class="fas fa-cog"></i> Settings
+        </div>
+    </div>
+
+    <script>
+        const keys = [
+            { key: 'SURAJ-001-PREM', owner: 'Admin', status: 'valid', expires: 'lifetime' },
+            { key: 'SURAJ-002', owner: 'User1', status: 'expired', expires: '2025-01-01' },
+            { key: 'SURAJ-003', owner: 'User2', status: 'warning', expires: '2025-12-01' }
+        ];
+
+        function loadKeys() {
+            const container = document.getElementById('keysContainer');
+            container.innerHTML = '';
+            keys.forEach(k => {
+                const div = document.createElement('div');
+                div.className = 'key-card';
+                div.innerHTML = `
+                    <div class="key-info">
+                        <h4>${k.key}</h4>
+                        <small>Owner: ${k.owner} | Expires: ${k.expires}</small>
+                    </div>
+                    <div class="status-dot ${k.status === 'valid' ? 'dot-valid' : k.status === 'expired' ? 'dot-expired' : 'dot-warning'}"></div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // Initial load
+        loadKeys();
+    </script>
+
+</body>
+  </html>
